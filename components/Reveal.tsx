@@ -1,0 +1,16 @@
+"use client";
+import { useEffect, useRef } from "react";
+
+export default function Reveal({ children, className = "", from = "" }: { children: React.ReactNode; className?: string; from?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { el.classList.add("in"); io.disconnect(); }
+    }, { threshold: 0.15 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return <div ref={ref} className={`rv ${from} ${className}`}>{children}</div>;
+}

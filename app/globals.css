@@ -24,3 +24,19 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Hide default arrow cursor */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+/* Custom circle cursor */
+.cur-ring,
+.cur-dot {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999;
+}

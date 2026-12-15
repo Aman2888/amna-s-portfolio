@@ -1,0 +1,66 @@
+:root{--bg:#0b2a2c;--bg2:#103a3d;--ink:#fff3dc;--mute:#b9cfc6;--pink:#ff3d8b;--gold:#ffc83d;--mint:#7be0c3;--line:rgba(255,243,220,.18)}
+@media (prefers-color-scheme:light){:root{--bg:#fff3dc;--bg2:#ffe7bd;--ink:#0b2a2c;--mute:#3c5a58;--pink:#d6176a;--gold:#c98a00;--mint:#0f8a6c;--line:rgba(11,42,44,.2)}}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-b),system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
+.font-d{font-family:var(--font-d),"Trebuchet MS",sans-serif}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.rise{display:inline-block;transform:translateY(110%) rotate(8deg);opacity:0;animation:rise .9s cubic-bezier(.2,.9,.2,1) forwards}
+@keyframes rise{to{transform:none;opacity:1}}
+.caret{display:inline-block;width:2px;height:1em;background:var(--gold);margin-left:3px;vertical-align:-2px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.win,.phone{position:absolute;background:var(--bg2);border:3px solid var(--ink);transition:transform .15s linear;animation:fl 5s ease-in-out infinite alternate}
+.win{width:300px;height:190px;right:0;top:20px;border-radius:18px;box-shadow:10px 10px 0 var(--pink)}
+.win:before{content:"";position:absolute;inset:0 0 auto;height:30px;border-bottom:3px solid var(--ink);background:radial-gradient(circle at 16px 15px,var(--pink) 5px,transparent 6px),radial-gradient(circle at 36px 15px,var(--gold) 5px,transparent 6px),radial-gradient(circle at 56px 15px,var(--mint) 5px,transparent 6px)}
+.phone{width:130px;height:240px;left:10%;top:150px;border-radius:26px;box-shadow:-8px 8px 0 var(--gold);background:var(--bg);animation-delay:-2s}
+.win i,.phone i{position:absolute;border-radius:8px;background:var(--mint)}
+@keyframes fl{to{margin-top:-14px}}
+.mq{display:flex;gap:2.5rem;white-space:nowrap;width:max-content;animation:mq 28s linear infinite}
+.mq:hover{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rv{opacity:0;transform:translateY(24px);transition:.7s}
+.rv.in{opacity:1;transform:none}
+.dot-live{animation:pu 1.6s infinite}
+@keyframes pu{50%{box-shadow:0 0 0 9px rgba(255,61,139,.28)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise,.rv{opacity:1;transform:none}}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;z-index:50;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.cur-ring,.cur-dot{position:fixed;left:0;top:0;pointer-events:none;z-index:60;display:none}
+.has-cursor .cur-ring,.has-cursor .cur-dot{display:block}
+.cur-dot{width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--pink)}
+.cur-ring{width:38px;height:38px;margin:-19px;border:2px solid var(--gold);border-radius:50%}
+.progress{position:fixed;inset:0 0 auto;height:5px;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--pink),var(--gold),var(--mint));z-index:55}
+.loader{position:fixed;inset:0;z-index:70;background:var(--bg);display:grid;place-content:center;text-align:center;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.loader-out{transform:translateY(-100%);pointer-events:none}
+.badge{display:none;position:absolute;right:4%;bottom:6%;width:130px;height:130px;border-radius:50%;background:var(--gold);color:#0b2a2c;border:3px solid var(--ink);place-items:center;box-shadow:6px 6px 0 var(--pink)}
+@media (min-width:768px){.badge{display:grid}}
+.spin{position:absolute;inset:0;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mq-rev{animation-direction:reverse}
+@media (prefers-reduced-motion:reduce){.loader{display:none}}
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;transition:transform .2s linear}
+.hl{background:linear-gradient(transparent 60%,var(--pink) 60% 92%,transparent 92%) no-repeat;background-size:0 100%;transition:background-size .9s .25s ease-out;padding:0 .08em}
+.in .hl{background-size:100% 100%}
+.ch{display:inline-block;transition:transform .3s cubic-bezier(.3,1.7,.5,1),color .2s}
+.ch:hover{transform:translateY(-.14em) rotate(-8deg) scale(1.1);color:var(--gold)}
+.outline-text{color:transparent;-webkit-text-stroke:2px var(--ink);opacity:.9}
+.rv.from-l{transform:translateX(-60px)}
+.rv.from-r{transform:translateX(60px)}
+.rv.from-z{transform:scale(.85) rotate(-3deg)}
+.rv.in{opacity:1;transform:none}
+.cur-lab{position:fixed;left:0;top:0;width:88px;height:88px;margin:-44px;border-radius:50%;background:var(--pink);color:#fff;display:none;place-items:center;font:800 .85rem var(--font-d),sans-serif;letter-spacing:.08em;pointer-events:none;z-index:59;transform:scale(0)}
+.has-cursor .cur-lab{display:grid}
+@media (prefers-reduced-motion:reduce){.journey{height:auto!important}.journey>div{position:static;height:auto;overflow:visible}.journey .track{flex-wrap:wrap;width:auto;transform:none!important}}
+.art-cmp{clip-path:inset(0 0 0 50%);filter:saturate(.5) contrast(.85);animation:artcmp 4s ease-in-out infinite alternate}
+.art-divider{left:50%;animation:artdiv 4s ease-in-out infinite alternate}
+@keyframes artcmp{from{clip-path:inset(0 0 0 15%)}to{clip-path:inset(0 0 0 85%)}}
+@keyframes artdiv{from{left:15%}to{left:85%}}
+.art-grow{transform-origin:bottom;animation:artgrow 1.6s ease-out infinite alternate}
+@keyframes artgrow{from{transform:scaleY(.05)}}
+.art-knob{left:25%;animation:artknob 3s ease-in-out infinite alternate}
+@keyframes artknob{to{left:80%}}
+.art-scan{animation:artscan 2.8s linear infinite}
+@keyframes artscan{to{transform:translateY(230px)}}
+.art-pulse{animation:artpulse 2s ease-in-out infinite}
+@keyframes artpulse{50%{background:#ffc83d55}}
+.art-petal{transform-box:fill-box;transform-origin:center;animation:artpetal 4s ease-in-out infinite alternate}
+@keyframes artpetal{to{transform:translateY(-12px) rotate(25deg)}}
