@@ -21,7 +21,7 @@ export const skills = [
 ];
 export const ribbon = ["Next.js", "Flutter", "React", "TypeScript", "Dart", "Node.js", "PostgreSQL", "Tailwind", "Gemini API", "Express", "MongoDB", "Figma"];
 export const links = {
-  email: "amnai1899@gmail.com", linkedin: "#"
+  email: "amnai1899@gmail.com", linkedin: "http://www.linkedin.com/in/amna-irfan-a16669257"
   // phone: "0316 8541871", tel: "+923168541871", linkedin: "#", github: "#"
 };
 
